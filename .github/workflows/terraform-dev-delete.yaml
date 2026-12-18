@@ -8,6 +8,7 @@ env:
   name: dev
   TF_VERSION: latest
   TF_WORKING_DIR_1 : environments/dev/eks
+  TF_WORKING_DIR_2 : environments/dev/eks-addons
   AWS_REGION: us-east-1
 
 jobs:
@@ -39,6 +40,14 @@ jobs:
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
         run: terraform init
 
+      - name: Terraform init 2
+        working-directory: ${{ env.TF_WORKING_DIR_2 }}
+        run: terraform init
+
       - name: Terraform destroy
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
+        run: terraform destroy -auto-approve
+
+      - name: Terraform destroy 2
+        working-directory: ${{ env.TF_WORKING_DIR_2 }}
         run: terraform destroy -auto-approve
