@@ -183,9 +183,9 @@ jobs:
       - name: Terraform apply
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
         run: terraform apply -auto-approve  tfplan
-        
 
-#############################--Terraform Plan addons -------##############
+
+#############################------TERRAFORM PLAN ADDONS -------##############
 
   terraform_plan_addons:
     name: Terraform Dev addons apply 
