@@ -2,6 +2,7 @@ name: Terraform Dev delete eks cluster
 
 on:
     workflow_dispatch:
+
    
 env:
   name: dev
@@ -14,6 +15,10 @@ jobs:
   terraform_destroy:
     name: Terraform Dev destroy
     runs-on: ubuntu-latest
+
+    permissions:
+        id-token: write
+        contents: read
 
     steps:
       - name: Checkout
