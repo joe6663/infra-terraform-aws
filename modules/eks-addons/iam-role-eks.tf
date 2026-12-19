@@ -8,7 +8,7 @@ resource "aws_iam_role" "eks_deployer" {
       Effect = "Allow"
 
       Principal = {
-        AWS = var.eks_deployer_role_arn
+        AWS = "arn:aws:iam::899042279834:role/TerraformCreateVPC"
       }
 
       Action = "sts:AssumeRole"
