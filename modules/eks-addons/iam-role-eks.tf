@@ -17,6 +17,28 @@ resource "aws_iam_role" "eks_deployer" {
   })
 }
 
+resource "aws_iam_role_policy" "eks_deployer_assume" {
+  name = "AllowAssumeEKSDeployerRole"
+  role = "TerraformCreateVPC"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Sid    = "AllowAssumeEKSDeployerRole"
+        Effect = "Allow"
+
+        Action = [
+          "sts:AssumeRole"
+        ]
+
+        Resource = aws_iam_role.eks_deployer.arn
+      }
+    ]
+  })
+}
+
 resource "aws_eks_access_entry" "eks_deployer" {
   cluster_name  = local.cluster_access.cluster_name
   principal_arn = aws_iam_role.eks_deployer.arn
