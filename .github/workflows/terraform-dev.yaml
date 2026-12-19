@@ -213,10 +213,18 @@ jobs:
 
       - name: Test EKS Authentication
         run: |
+          echo "Checking AWS identity"
+          aws sts get-caller-identity
+
+          echo "Checking EKS token"
           aws eks get-token \
           --cluster-name eks-cluster-dev \
           --region us-east-1 \
-          --role-arn "arn:aws:iam::899042279834:role/eks-cluster-dev-deployer-role"
+          --role-arn "$EKS_DEPLOYER_ROLE_ARN" \
+          --query 'kind' \
+          --output text
+        env:
+          EKS_DEPLOYER_ROLE_ARN: ${{ secrets.AWS_DEV_ROLE_ARN }}
 #        env:
 #          EKS_DEPLOYER_ROLE_ARN: arn:aws:iam::899042279834:role/eks-cluster-dev-deployer-role"
 
