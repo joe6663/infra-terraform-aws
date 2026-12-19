@@ -48,7 +48,7 @@ provider "kubernetes" {
       "--cluster-name",
       local.cluster_access.cluster_name,
       "--role-arn",
-      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${local.cluster_access.cluster_name}-deployer-role"
+      var.eks_deployer_role_arn
     ]
   }
 }
@@ -66,8 +66,12 @@ provider "helm" {
         "--cluster-name",
         local.cluster_access.cluster_name,
         "--role-arn",
-        "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${local.cluster_access.cluster_name}-deployer-role"
+        var.eks_deployer_role_arn
       ]
     }
   }
 }
+
+
+// "--role-arn",
+//        "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${local.cluster_access.cluster_name}-deployer-role"

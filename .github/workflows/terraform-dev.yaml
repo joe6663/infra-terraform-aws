@@ -220,6 +220,8 @@ jobs:
       - name: Terraform plan 2
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
         run: terraform plan -out=tfplan
+        env:
+          TF_VAR_eks_deployer_role_arn: ${{ secrets.AWS_DEV_ROLE_ARN }}
 
       - name: Upload Terraform Plan
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -267,3 +269,5 @@ jobs:
       - name: Terraform apply
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
         run: terraform apply -auto-approve  tfplan
+        env:
+          TF_VAR_eks_deployer_role_arn: ${{ secrets.AWS_DEV_ROLE_ARN }}
