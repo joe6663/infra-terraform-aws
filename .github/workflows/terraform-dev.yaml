@@ -211,6 +211,15 @@ jobs:
           role-to-assume: ${{ secrets.AWS_DEV_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
+      - name: Test EKS Authentication
+        run: |
+          aws eks get-token \
+          --cluster-name eks-cluster-dev \
+          --region us-east-1 \
+          --role-arn "$EKS_DEPLOYER_ROLE_ARN"
+        env:
+          EKS_DEPLOYER_ROLE_ARN: ${{ secrets.AWS_DEV_ROLE_ARN}}
+
 # --- EKS Cluster ---
 
       - name: Terraform Init 2
