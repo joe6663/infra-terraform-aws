@@ -19,6 +19,7 @@ module "eks_addons" {
   ebs_csi_values_json = jsonencode(yamldecode(file("${path.module}/ebs-csi-values.yaml")))
   //ebs_csi_role_arn        = module.ebs_csi_irsa_role.iam_role_arn
   //tags                =  var.tags
+  eks_deployer_role_arn = var.eks_deployer_role_arn
 
   providers = {
     helm = helm

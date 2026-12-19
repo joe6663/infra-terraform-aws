@@ -216,9 +216,9 @@ jobs:
           aws eks get-token \
           --cluster-name eks-cluster-dev \
           --region us-east-1 \
-          --role-arn "$EKS_DEPLOYER_ROLE_ARN"
-        env:
-          EKS_DEPLOYER_ROLE_ARN: ${{ secrets.AWS_DEV_ROLE_ARN}}
+          --role-arn "arn:aws:iam::899042279834:role/eks-cluster-dev-deployer-role"
+#        env:
+#          EKS_DEPLOYER_ROLE_ARN: arn:aws:iam::899042279834:role/eks-cluster-dev-deployer-role"
 
 # --- EKS Cluster ---
 
