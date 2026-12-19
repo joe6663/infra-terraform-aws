@@ -29,3 +29,8 @@ variable "oidc_provider_arn" {
   type    = string
   default = ""
 }
+
+variable "eks_deployer_role_arn" {
+  description = "IAM role ARN used by Helm to authenticate with EKS"
+  type        = string
+}
