@@ -5,10 +5,11 @@ resource "aws_iam_role" "eks_deployer" {
     Version = "2012-10-17"
 
     Statement = [{
+      Sid    = "AllowTerraformCreateVPC"
       Effect = "Allow"
 
       Principal = {
-        AWS = "arn:aws:iam::899042279834:role/TerraformCreateVPC/GitHubActions"
+        AWS = "arn:aws:iam::899042279834:role/TerraformCreateVPC"
       }
 
       Action = "sts:AssumeRole"
