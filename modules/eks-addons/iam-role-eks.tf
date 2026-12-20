@@ -4,16 +4,41 @@ resource "aws_iam_role" "eks_deployer" {
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
 
-    Statement = [{
-      Sid    = "AllowTerraformCreateVPC"
-      Effect = "Allow"
+    Statement = [
+      # Allow TerraformCreateVPC to assume the deployer role
+      {
+        Sid    = "AllowTerraformCreateVPC"
+        Effect = "Allow"
 
-      Principal = {
-        AWS = "arn:aws:iam::899042279834:role/TerraformCreateVPC"
+        Principal = {
+          AWS = "arn:aws:iam::899042279834:role/TerraformCreateVPC"
+        }
+
+        Action = "sts:AssumeRole"
+      },
+
+      # Allow GitHub Actions OIDC authentication
+      {
+        Sid    = "AllowGitHubActionsOIDC"
+        Effect = "Allow"
+
+        Principal = {
+          Federated = "arn:aws:iam::899042279834:oidc-provider/token.actions.githubusercontent.com"
+        }
+
+        Action = "sts:AssumeRoleWithWebIdentity"
+
+        Condition = {
+          StringEquals = {
+            "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+          }
+
+          StringLike = {
+            "token.actions.githubusercontent.com:sub" = "repo:joe6663@*/infra-terraform-aws@*"
+          }
+        }
       }
-
-      Action = "sts:AssumeRole"
-    }]
+    ]
   })
 }
 
