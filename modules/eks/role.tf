@@ -69,7 +69,7 @@ resource "aws_iam_role_policy" "deployer_assume" {
           "sts:AssumeRole"
         ]
 
-        Resource = aws_iam_role.eks_deployer.arn
+        Resource = aws_iam_role.deployer.arn
       }
     ]
   })
