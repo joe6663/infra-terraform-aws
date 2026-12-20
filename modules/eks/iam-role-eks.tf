@@ -69,7 +69,7 @@ resource "aws_eks_access_entry" "eks_deployer" {
   principal_arn = aws_iam_role.eks_deployer.arn
   type          = "STANDARD"
   depends_on = [
-    module.eks
+    module.eks-cluster
   ]
 }
 
