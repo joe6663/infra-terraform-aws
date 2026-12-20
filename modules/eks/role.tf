@@ -1,3 +1,4 @@
+/*
 resource "aws_iam_role" "deployer" {
   name = "${var.cluster_name}-deployer-role"
 
@@ -14,3 +15,4 @@ resource "aws_iam_role" "deployer" {
     ]
   })
 }
+*/
