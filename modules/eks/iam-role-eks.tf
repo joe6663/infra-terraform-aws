@@ -1,3 +1,4 @@
+/*
 resource "aws_iam_role" "eks_deployer" {
   name = "${var.cluster_name}-deployer-role"
 
@@ -34,7 +35,7 @@ resource "aws_iam_role" "eks_deployer" {
           }
 
           StringLike = {
-            "token.actions.githubusercontent.com:sub" = "repo:joe6663@*/infra-terraform-aws@*"
+            "token.actions.githubusercontent.com:sub" = "repo:joe6663@/infra-terraform-aws@*"
           }
         }
       }
@@ -86,3 +87,4 @@ resource "aws_eks_access_policy_association" "eks_deployer_admin" {
     aws_eks_access_entry.eks_deployer
   ]
 }
+*/
