@@ -21,7 +21,7 @@ terraform {
     key            = "dev/eks-addons/terraform.tfstate"
     region         = "us-east-1"
     encrypt        = true
-    dynamodb_table = "kuncheria-terraform-locks"
+    use_lockfile   = true
   }
 }
 
