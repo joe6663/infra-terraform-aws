@@ -17,11 +17,11 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "kuncheria-terraform-tfstate-bucket"
-    key            = "dev/eks-addons/terraform.tfstate"
-    region         = "us-east-1"
-    encrypt        = true
-    use_lockfile   = true
+    bucket       = "kuncheria-terraform-tfstate-bucket"
+    key          = "dev/eks-addons/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
   }
 }
 
