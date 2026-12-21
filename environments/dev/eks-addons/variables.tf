@@ -20,8 +20,9 @@ variable "env" {
   type    = string
   default = "dev"
 }
-
+/*
 variable "eks_deployer_role_arn" {
   description = "IAM role ARN used by Helm to authenticate with EKS"
   type        = string
 }
+*/
