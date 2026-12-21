@@ -1,5 +1,5 @@
 resource "aws_iam_role" "deployer" {
-  name = "${var.cluster_name}-deployer-role"
+  name = "${var.cluster_name}-deployer-role-1"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
