@@ -1,3 +1,14 @@
+global:
+  nodeSelector:
+    role: system
+  tolerations:
+    - key: dedicated
+      operator: Equal
+      value: system_pods
+      effect: NoSchedule
+
+##################################################################################
+
 configs:
   params:
     # Keeps internal pods running on plain HTTP
