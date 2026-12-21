@@ -38,7 +38,7 @@ jobs:
       
       - name: Terraform init
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
-        run: terraform init
+        run: terraform init -reconfigure
 
       - name: Terraform destroy
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
@@ -71,7 +71,7 @@ jobs:
       
       - name: Terraform init
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
-        run: terraform init
+        run: terraform init -reconfigure
 
       - name: Terraform destroy
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
