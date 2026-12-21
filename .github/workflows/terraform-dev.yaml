@@ -226,7 +226,7 @@ jobs:
 #        env:
 #          EKS_DEPLOYER_ROLE_ARN: ${{ secrets.AWS_DEV_ROLE_ARN }}
         env:
-          EKS_DEPLOYER_ROLE_ARN: arn:aws:iam::899042279834:role/eks-cluster-dev-deployer-role-1"
+          EKS_DEPLOYER_ROLE_ARN: arn:aws:iam::899042279834:role/eks-cluster-dev-deployer-role-1
 
 # --- EKS Cluster ---
 
