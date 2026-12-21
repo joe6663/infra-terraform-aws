@@ -17,11 +17,11 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "kuncheria-terraform-tfstate-bucket"
-    key            = "dev/eks-addons/terraform.tfstate"
-    region         = "us-east-1"
-    encrypt        = true
-    dynamodb_table = "kuncheria-terraform-locks"
+    bucket       = "kuncheria-terraform-tfstate-bucket"
+    key          = "dev/eks-addons/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
   }
 }
 
@@ -48,7 +48,7 @@ provider "kubernetes" {
       "--cluster-name",
       local.cluster_access.cluster_name,
       "--role-arn",
-      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${local.cluster_access.cluster_name}-deployer-role"
+      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${local.cluster_access.cluster_name}-deployer-role-1"
     ]
   }
 }
@@ -66,8 +66,12 @@ provider "helm" {
         "--cluster-name",
         local.cluster_access.cluster_name,
         "--role-arn",
-        "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${local.cluster_access.cluster_name}-deployer-role"
+        "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${local.cluster_access.cluster_name}-deployer-role-1"
       ]
     }
   }
 }
+
+
+// "--role-arn",
+//        "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${local.cluster_access.cluster_name}-deployer-role"

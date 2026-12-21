@@ -7,51 +7,34 @@ global:
       value: system_pods
       effect: NoSchedule
 
-############################################################################################################
-
+##################################################################################
 
 configs:
   params:
-    # Tells Argo CD to disable internal SSL so the AWS ALB can handle it cleanly
+    # Keeps internal pods running on plain HTTP
     server.insecure: "true"
-  cm:
-    # LUA HEALTH CHECK Enables custom health tracking for child Applications so Sync Waves wait for pod readiness
-    resource.customizations.health.argoproj.io_Application: |
-      hs = {}
-      hs.status = "Progressing"
-      hs.message = ""
-      if obj.status ~= nil then
-        if obj.status.health ~= nil then
-          hs.status = obj.status.health.status
-          if obj.status.health.message ~= nil then
-            hs.message = obj.status.health.message
-          end
-        end
-      end
-      return hs
 
 server:
   ingress:
-    enabled: false
+    enabled: true
     ingressClassName: "alb"
-    annotations:
-      # Provisions a public, internet-facing load balancer
-      alb.ingress.kubernetes.io/scheme: internet-facing
-      # Directs traffic straight to pod IPs (Best practice for EKS VPC CNI)
-      alb.ingress.kubernetes.io/target-type: ip
-      # Essential: Maps the correct path for Argo CD's health check endpoint
-      alb.ingress.kubernetes.io/healthcheck-path: /healthz
-      alb.ingress.kubernetes.io/healthcheck-protocol: HTTP
-      # Configure listening ports (Uncomment certificate-arn when you add your ACM SSL)
-      alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
-      # alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS":443}]'
-      # alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:REGION:ACCOUNT:certificate/YOUR-CERT-ID"
-      # alb.ingress.kubernetes.io/ssl-redirect: '443'
     
-    hosts: []
-      # raw alb address will be used for now, but you can add your own domain here if you want to use a custom domain name
-      #- "*"
+    # Matches your exact Terraform annotations 1-to-1
+    annotations:
+      alb.ingress.kubernetes.io/scheme: "internet-facing"
+      alb.ingress.kubernetes.io/target-type: "ip"
+      alb.ingress.kubernetes.io/backend-protocol: "HTTP"
+      alb.ingress.kubernetes.io/healthcheck-path: "/healthz"
+      alb.ingress.kubernetes.io/healthcheck-protocol: "HTTP"
+      alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
 
+    # THE FIX FOR THE WILDCARD (*): 
+    # Leaving the host string empty ("") tells Helm not to inject a 'host:' key into the 
+    # generated Ingress manifest, creating a catch-all wildcard for the AWS ALB.
+    hosts:
+      - ""
+
+    # Explicitly structures the path array to avoid the chart's default root fallback rules
     paths:
       - /
     pathType: Prefix

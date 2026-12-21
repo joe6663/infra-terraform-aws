@@ -7,11 +7,11 @@ terraform {
 
   }
   backend "s3" {
-    bucket         = "kuncheria-terraform-tfstate-bucket"
-    key            = "dev/eks/terraform.tfstate"
-    region         = "us-east-1"
-    encrypt        = true
-    dynamodb_table = "kuncheria-terraform-locks"
+    bucket       = "kuncheria-terraform-tfstate-bucket"
+    key          = "dev/eks/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
 
   }
 }
