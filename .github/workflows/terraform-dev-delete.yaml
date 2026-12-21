@@ -38,7 +38,16 @@ jobs:
       
       - name: Terraform init
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
-        run: terraform init -reconfigure
+        run: |
+            rm -rf .terraform
+            terraform init -reconfigure
+
+      - name: Debug ALB IRSA configuration
+        working-directory: ${{ env.TF_WORKING_DIR_2 }}
+        run: |
+            echo "Checking ALB controller IAM role configuration"
+            grep -R -n 'aws-load-balancer-controller' ../../../modules/ || true
+            grep -R -n 'alb-controller' ../../../modules/ || true
 
       - name: Terraform destroy
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
@@ -76,4 +85,3 @@ jobs:
       - name: Terraform destroy
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
         run: terraform destroy -auto-approve
-
