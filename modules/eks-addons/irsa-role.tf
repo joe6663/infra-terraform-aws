@@ -28,7 +28,7 @@ module "aws_loadbalacer_controller_irsa_role" {
     }
   }
 }
-/*
+
 resource "aws_iam_role_policy_attachment" "alb_controller_additional" {
   role       = module.aws_loadbalacer_controller_irsa_role.iam_role_name
   policy_arn = aws_iam_policy.alb_controller_additional.arn
@@ -87,4 +87,3 @@ resource "aws_iam_policy" "alb_controller_additional" {
     ]
   })
 }
-*/
