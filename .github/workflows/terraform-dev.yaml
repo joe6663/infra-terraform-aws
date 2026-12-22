@@ -28,6 +28,10 @@ env:
   TF_WORKING_DIR_1 : environments/dev/eks
   TF_WORKING_DIR_2 : environments/dev/eks-addons
   AWS_REGION: us-east-1
+  
+concurrency:
+  group: terraform-dev-eks
+  cancel-in-progress: false
 
 jobs:
 
