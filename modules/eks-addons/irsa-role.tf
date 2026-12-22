@@ -20,9 +20,6 @@ module "aws_loadbalacer_controller_irsa_role" {
   name                              = "${var.cluster_name}-alb-controller"
   attach_load_balancer_controller_policy = true
 
-  iam_role_additional_policies = {
-    alb_controller_additional = aws_iam_policy.alb_controller_additional.arn
-  }
 
   oidc_providers = {
     main = {
@@ -32,6 +29,10 @@ module "aws_loadbalacer_controller_irsa_role" {
   }
 }
 
+resource "aws_iam_role_policy_attachment" "alb_controller_additional" {
+  role       = module.aws_loadbalacer_controller_irsa_role.iam_role_name
+  policy_arn = aws_iam_policy.alb_controller_additional.arn
+}
 
 resource "aws_iam_policy" "alb_controller_additional" {
   name        = "${var.cluster_name}-alb-controller-additional"
