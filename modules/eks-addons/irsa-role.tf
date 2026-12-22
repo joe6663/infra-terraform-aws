@@ -20,10 +20,69 @@ module "aws_loadbalacer_controller_irsa_role" {
   name                              = "${var.cluster_name}-alb-controller"
   attach_load_balancer_controller_policy = true
 
+  iam_role_additional_policies = {
+    alb_controller_additional = aws_iam_policy.alb_controller_additional.arn
+  }
+
   oidc_providers = {
     main = {
       provider_arn               = local.oidc_provider.oidc_provider_arn
       namespace_service_accounts = ["kube-system:aws-loadbalancer-controller"]
     }
   }
+}
+
+
+resource "aws_iam_policy" "alb_controller_additional" {
+  name        = "${var.cluster_name}-alb-controller-additional"
+  description = "Additional permissions for AWS Load Balancer Controller"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Sid    = "AllowDescribeSecurityGroups"
+        Effect = "Allow"
+
+        Action = [
+          "ec2:DescribeSecurityGroups"
+        ]
+
+        Resource = "*"
+      },
+      {
+        Sid    = "AllowShieldSubscriptionCheck"
+        Effect = "Allow"
+
+        Action = [
+          "shield:GetSubscriptionState"
+        ]
+
+        Resource = "*"
+      },
+      {
+        Sid    = "AllowELBDescribePermissions"
+        Effect = "Allow"
+
+        Action = [
+          "elasticloadbalancing:DescribeTargetGroups",
+          "elasticloadbalancing:DescribeTags",
+          "elasticloadbalancing:DescribeLoadBalancers"
+        ]
+
+        Resource = "*"
+      },
+      {
+        Sid    = "AllowDeleteLoadBalancerSecurityGroup"
+        Effect = "Allow"
+
+        Action = [
+          "ec2:DeleteSecurityGroup"
+        ]
+
+        Resource = "*"
+      }
+    ]
+  })
 }
