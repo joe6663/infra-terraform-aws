@@ -40,7 +40,7 @@ resource "helm_release" "aws_load_balancer_controller" {
     })
   ]
 
-  //depends_on = [helm_release.eks]
+//depends_on = [aws_iam_role_policy_attachment.alb_controller_additional]
 }
 
 resource "helm_release" "argocd" {
@@ -58,7 +58,7 @@ resource "helm_release" "argocd" {
   depends_on = [helm_release.aws_load_balancer_controller]
 }
 
-/*
+
 
 resource "kubernetes_ingress_v1" "argocd_alb_ingress" {
   metadata {
@@ -103,4 +103,3 @@ resource "kubernetes_ingress_v1" "argocd_alb_ingress" {
     helm_release.argocd
   ]
 }
-*/

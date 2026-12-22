@@ -28,6 +28,10 @@ env:
   TF_WORKING_DIR_1 : environments/dev/eks
   TF_WORKING_DIR_2 : environments/dev/eks-addons
   AWS_REGION: us-east-1
+  
+concurrency:
+  group: terraform-dev-eks
+  cancel-in-progress: false
 
 jobs:
 
@@ -226,7 +230,7 @@ jobs:
 #        env:
 #          EKS_DEPLOYER_ROLE_ARN: ${{ secrets.AWS_DEV_ROLE_ARN }}
         env:
-          EKS_DEPLOYER_ROLE_ARN: arn:aws:iam::899042279834:role/eks-cluster-dev-deployer-role-1
+          EKS_DEPLOYER_ROLE_ARN: arn:aws:iam::899042279834:role/eks-cluster-dev-deployer-role
 
 # --- EKS Cluster ---
 
@@ -260,7 +264,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e #v4.0.1
