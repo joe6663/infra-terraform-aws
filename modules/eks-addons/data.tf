@@ -14,3 +14,9 @@ locals {
   oidc_provider = jsondecode(data.aws_ssm_parameter.oidc_provider.value)
 
 }
+
+data "aws_caller_identity" "current" {}
+
+data "aws_region" "current" {}
+
+data "aws_partition" "current" {}

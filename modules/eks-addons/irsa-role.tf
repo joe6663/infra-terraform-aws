@@ -35,13 +35,14 @@ resource "aws_iam_role_policy_attachment" "alb_controller_additional" {
 }
 
 resource "aws_iam_policy" "alb_controller_additional" {
-  name        = "${var.cluster_name}-alb-controller-additional"
+  name        = "alb-controller-additional"
   description = "Additional permissions for AWS Load Balancer Controller"
 
   policy = jsonencode({
     Version = "2012-10-17"
 
     Statement = [
+      # EC2 security group discovery
       {
         Sid    = "AllowDescribeSecurityGroups"
         Effect = "Allow"
@@ -52,6 +53,8 @@ resource "aws_iam_policy" "alb_controller_additional" {
 
         Resource = "*"
       },
+
+      # Shield subscription check
       {
         Sid    = "AllowShieldSubscriptionCheck"
         Effect = "Allow"
@@ -62,18 +65,47 @@ resource "aws_iam_policy" "alb_controller_additional" {
 
         Resource = "*"
       },
+
+      # ELB read permissions scoped to load balancers
       {
-        Sid    = "AllowELBDescribePermissions"
+        Sid    = "AllowELBDescribeLoadBalancers"
         Effect = "Allow"
 
         Action = [
-          "elasticloadbalancing:DescribeTargetGroups",
-          "elasticloadbalancing:DescribeTags",
           "elasticloadbalancing:DescribeLoadBalancers"
         ]
 
-        Resource = "*"
+        Resource = "arn:${data.aws_partition.current.partition}:elasticloadbalancing:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:loadbalancer/*"
       },
+
+      # Target group discovery
+      {
+        Sid    = "AllowELBDescribeTargetGroups"
+        Effect = "Allow"
+
+        Action = [
+          "elasticloadbalancing:DescribeTargetGroups"
+        ]
+
+        Resource = "arn:${data.aws_partition.current.partition}:elasticloadbalancing:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:targetgroup/*"
+      },
+
+      # ELB resource tag discovery
+      {
+        Sid    = "AllowELBDescribeTags"
+        Effect = "Allow"
+
+        Action = [
+          "elasticloadbalancing:DescribeTags"
+        ]
+
+        Resource = [
+          "arn:${data.aws_partition.current.partition}:elasticloadbalancing:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:loadbalancer/*",
+          "arn:${data.aws_partition.current.partition}:elasticloadbalancing:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:targetgroup/*"
+        ]
+      },
+
+      # Restrict security group deletion to this AWS account and region
       {
         Sid    = "AllowDeleteLoadBalancerSecurityGroup"
         Effect = "Allow"
@@ -82,7 +114,7 @@ resource "aws_iam_policy" "alb_controller_additional" {
           "ec2:DeleteSecurityGroup"
         ]
 
-        Resource = "*"
+        Resource = "arn:${data.aws_partition.current.partition}:ec2:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:security-group/*"
       }
     ]
   })
