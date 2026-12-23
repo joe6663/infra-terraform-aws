@@ -23,6 +23,7 @@ module "eks_vpc" {
   enable_cluster_creator_admin_permissions = var.enable_cluster_creator_admin_permissions
   coredns_values_json                      = jsonencode(yamldecode(file("${path.module}/coredns-values.yaml")))
   //ebs_csi_values_json                      = jsonencode(yamldecode(file("${path.module}/ebs-csi-values.yaml")))
+  eks_deployer_role_arn = var.eks_deployer_role_arn
 
   tags = {
     Environment = "DEV"

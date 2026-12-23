@@ -74,6 +74,26 @@ resource "aws_iam_role_policy" "deployer_assume" {
     ]
   })
 }
+
+resource "aws_eks_access_entry" "eks_deployer" {
+  cluster_name  = var.cluster_name
+  principal_arn = var.eks_deployer_role_arn
+  type          = "STANDARD"
+
+  depends_on = [
+    module.eks-cluster
+  ]
+}
+
+resource "aws_eks_access_policy_association" "eks_deployer_admin" {
+  cluster_name  = var.cluster_name
+  principal_arn = aws_eks_access_entry.eks_deployer.principal_arn
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+
+  access_scope {
+    type = "cluster"
+  }
+}
 // access entry mentioned in module "eks-cluster" 
 /*
 resource "aws_eks_access_entry" "eks_deployer" {
