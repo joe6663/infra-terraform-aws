@@ -236,7 +236,7 @@ jobs:
         # env:
         #   EKS_DEPLOYER_ROLE_ARN: arn:aws:iam::899042279834:role/eks-cluster-dev-deployer-role
 
-# --- EKS Cluster ---
+# --- EKS Cluster -----
 
       - name: Terraform Init 2
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
