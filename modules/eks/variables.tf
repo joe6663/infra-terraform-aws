@@ -47,7 +47,9 @@ variable "system_node_max_size" {
   type    = number
   default = 5
 }
+/*
 variable "eks_deployer_role_arn" {
   description = "IAM role ARN used to deploy EKS"
   type        = string
 }
+*/

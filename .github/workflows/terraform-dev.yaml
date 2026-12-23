@@ -138,8 +138,8 @@ jobs:
       
       - name: Terraform plan
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
-        env:
-          TF_VAR_eks_deployer_role_arn: ${{ secrets.AWS_DEV_ROLE_ARN }}
+        # env:
+        #   TF_VAR_eks_deployer_role_arn: ${{ secrets.AWS_DEV_ROLE_ARN }}
         run: terraform plan -out=tfplan
 
       - name: Upload Terraform Plan
@@ -188,8 +188,8 @@ jobs:
 
       - name: Terraform apply
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
-        env:
-          TF_VAR_eks_deployer_role_arn: ${{ secrets.AWS_DEV_ROLE_ARN }}
+        # env:
+        #   TF_VAR_eks_deployer_role_arn: ${{ secrets.AWS_DEV_ROLE_ARN }}
         run: terraform apply -auto-approve  tfplan
 
 
@@ -231,10 +231,10 @@ jobs:
           --role-arn "$EKS_DEPLOYER_ROLE_ARN" \
           --query 'kind' \
           --output text
-        env:
-          EKS_DEPLOYER_ROLE_ARN: ${{ secrets.AWS_DEV_ROLE_ARN }}
         # env:
-        #   EKS_DEPLOYER_ROLE_ARN: arn:aws:iam::899042279834:role/eks-cluster-dev-deployer-role
+        #   EKS_DEPLOYER_ROLE_ARN: ${{ secrets.AWS_DEV_ROLE_ARN }}
+        env:
+           EKS_DEPLOYER_ROLE_ARN: arn:aws:iam::899042279834:role/eks-cluster-dev-deployer-role
 
 # --- EKS Cluster -----
 
@@ -294,5 +294,5 @@ jobs:
       - name: Terraform apply
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
         run: terraform apply -auto-approve  tfplan
-        env:
-          TF_VAR_eks_deployer_role_arn: ${{ secrets.AWS_DEV_ROLE_ARN }}
+        # env:
+        #   TF_VAR_eks_deployer_role_arn: ${{ secrets.AWS_DEV_ROLE_ARN }}
