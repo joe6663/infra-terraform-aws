@@ -14,18 +14,18 @@ resource "aws_iam_role" "deployer" {
       }
     ]
     */
-        Statement = [
-      # Allow TerraformCreateVPC to assume the deployer role
-      {
-        Sid    = "AllowTerraformCreateVPC"
-        Effect = "Allow"
+         Statement = [
+       # Allow TerraformCreateVPC to assume the deployer role
+       {
+         Sid    = "AllowTerraformCreateVPC"
+         Effect = "Allow"
 
-        Principal = {
-          AWS = "arn:aws:iam::899042279834:role/TerraformCreateVPC"
-        }
+         Principal = {
+           AWS = "arn:aws:iam::899042279834:role/TerraformCreateVPC"
+         }
 
-        Action = "sts:AssumeRole"
-      },
+         Action = "sts:AssumeRole"
+       },
 
       # Allow GitHub Actions OIDC authentication
       {
@@ -53,27 +53,27 @@ resource "aws_iam_role" "deployer" {
 }
 
 
-resource "aws_iam_role_policy" "deployer_assume" {
-  name = "AllowAssumeEKSDeployerRole"
-  role = "TerraformCreateVPC"
+# resource "aws_iam_role_policy" "deployer_assume" {
+#   name = "AllowAssumeEKSDeployerRole"
+#   role = "TerraformCreateVPC"
 
-  policy = jsonencode({
-    Version = "2012-10-17"
+#   policy = jsonencode({
+#     Version = "2012-10-17"
 
-    Statement = [
-      {
-        Sid    = "AllowAssumeEKSDeployerRole"
-        Effect = "Allow"
+#     Statement = [
+#       {
+#         Sid    = "AllowAssumeEKSDeployerRole"
+#         Effect = "Allow"
 
-        Action = [
-          "sts:AssumeRole"
-        ]
+#         Action = [
+#           "sts:AssumeRole"
+#         ]
 
-        Resource = aws_iam_role.deployer.arn
-      }
-    ]
-  })
-}
+#         Resource = aws_iam_role.deployer.arn
+#       }
+#     ]
+#   })
+# }
 
 resource "aws_eks_access_entry" "eks_deployer" {
   cluster_name  = var.cluster_name
