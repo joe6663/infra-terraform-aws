@@ -58,7 +58,7 @@ jobs:
 
       - name: Terraform init
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
-        run: terraform init -lockfile=readonly
+        run: terraform init -backend=false
 
       - name: Terraform validate
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
@@ -72,7 +72,7 @@ jobs:
 
       - name: Terraform init
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
-        run: terraform init -lockfile=readonly
+        run: terraform init -backend=false
 
       - name: Terraform validate
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
