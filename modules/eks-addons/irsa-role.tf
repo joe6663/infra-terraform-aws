@@ -32,4 +32,5 @@ module "aws_loadbalacer_controller_irsa_role" {
 resource "aws_iam_role_policy_attachment" "alb_controller_additional" {
   role       = module.aws_loadbalacer_controller_irsa_role.name
   policy_arn = "arn:aws:iam::899042279834:policy/additional_policy_irsa_alb_enable_delete"
+  depends_on = [module.aws_loadbalacer_controller_irsa_role]
 }
