@@ -1,17 +1,28 @@
+# Environment files
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Secrets and private keys
 *.pem
 *.key
 *.secret
-.terraform/
 
+# Terraform working directory
+**/.terraform/*
 
+# Terraform state files
 *.tfstate
 *.tfstate.*
 
+# Terraform logs
 *.log
+
+# Sensitive variable files
+*.tfvars
 *.tfvars.json
+
+# Terraform temporary lock information
 .terraform.tfstate.lock.info
