@@ -58,7 +58,7 @@ jobs:
 
       - name: Terraform init
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
-        run: terraform init -backend=false
+        run: terraform init -lockfile=readonly
 
       - name: Terraform validate
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
@@ -72,7 +72,7 @@ jobs:
 
       - name: Terraform init
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
-        run: terraform init -backend=false
+        run: terraform init -lockfile=readonly
 
       - name: Terraform validate
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
@@ -134,7 +134,7 @@ jobs:
 
       - name: Terraform Init
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
-        run: terraform init -reconfigure
+        run: terraform init --lockfile=readonly
       
       - name: Terraform plan
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
@@ -184,7 +184,7 @@ jobs:
 
       - name: Terraform init
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
-        run: terraform init -reconfigure
+        run: terraform init -lockfile=readonly
 
       - name: Terraform apply
         working-directory: ${{ env.TF_WORKING_DIR_1 }}
@@ -240,7 +240,7 @@ jobs:
 
       - name: Terraform Init 2
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
-        run: terraform init -reconfigure
+        run: terraform init -lockfile=readonly
 
       - name: Terraform plan 2
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
@@ -289,7 +289,7 @@ jobs:
 
       - name: Terraform init 2
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
-        run: terraform init -reconfigure
+        run: terraform init -lockfile=readonly
 
       - name: Terraform apply
         working-directory: ${{ env.TF_WORKING_DIR_2 }}
