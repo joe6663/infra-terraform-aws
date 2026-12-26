@@ -55,7 +55,7 @@ resource "helm_release" "argocd" {
     var.argocd_values_raw
   ]
 
-  depends_on = [helm_release.aws_load_balancer_controller]
+  depends_on = [module.aws_loadbalacer_controller_irsa_role,aws_iam_role_policy_attachment.alb_controller_additional]
 }
 
 
@@ -99,7 +99,7 @@ resource "kubernetes_ingress_v1" "argocd_alb_ingress" {
   }
 
   depends_on = [
-    helm_release.aws_load_balancer_controller,
+    module.aws_loadbalacer_controller_irsa_role,
     helm_release.argocd
   ]
 }
